@@ -28,10 +28,11 @@ Copy-Item .env.example .env
 uvicorn src.router:app --reload --port 8001
 ```
 
-Run automated evaluation (offline, zero API cost):
+Run automated evaluation and unit tests (offline, zero API cost):
 
 ```powershell
 python -m evals.evaluate
+python -m pytest -v
 ```
 
 ## Output Schema
@@ -63,6 +64,8 @@ ai-engineer/
   evals/
     golden.json                Hand-audited expectations for note_01 through note_05
     evaluate.py                7 automated checks + per-note latency and estimated token cost report
+  tests/
+    test_pipeline.py           13 offline unit tests (schema, guardrails, retry, fallback, DeepSeek <think>, stream=false, output_lang, FastAPI)
   outputs/extractions.json     Tracked live extraction snapshot (deepseek-flash, 7/7 evals passing)
 ```
 
@@ -79,7 +82,7 @@ Common live-change entry points:
 3. Added deterministic checks on top of prompt instructions (dose format/grounding, `?` doses forced to `null`/`uncertain`, no expanding `Metf...` into confirmed `Metformin`, no invented years/ISO dates) so safety does not rely solely on LLM compliance.
 4. Hit two real integration bugs against `NINE_ROUTER_*` (`priority-model` combo): first an upstream `gemini/gemini-3.5-flash-lite` `429`/`503` quota error, then `JSONDecodeError` because the router streamed `text/event-stream` unless `"stream": False` was sent. Added fail-fast handling (`401/403/429/503`), sanitized HTTP errors, `<think>` stripping, `"stream": False`, and a `content-type` guard; live `deepseek-flash` then passed `7/7` evals on attempt 1 (`14.70s` total, `$0.011919` est., ~2.9k router-injected prompt tokens per call).
 5. Where AI tools helped and fell short: fast scaffolding of Pydantic models and negative pytest cases, while real edge cases (sanitizing raw router URLs from fallback errors, fail-fast HTTP status handling, diagnosing SSE streaming responses, avoiding over-abstracted `Protocol` classes, and splitting `/` drug combos in guardrails) required manual judgment.
-6. With one more day: measure prompt versions across a larger synthetic set, bound `max_retries` server-side (`ge=0, le=3`), add per-field `evidence_span` citations, expose exact router billing rates, and wire CI to run `evaluate.py` on every pull request.
+6. With one more day: measure prompt versions across a larger synthetic set, add per-field `evidence_span` citations, expose exact router billing rates, and wire CI to run `pytest` and `evaluate.py` on every pull request.
 
 ## Notes on Sample Output
 
