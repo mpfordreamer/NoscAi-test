@@ -1,0 +1,48 @@
+{
+  "note_01": {
+    "expected_medications": [
+      {"match": "ibuprofen", "status": "active", "dose": "400mg"}
+    ],
+    "forbidden_symptom_terms": ["fieber", "fever"],
+    "must_be_empty_meds": false,
+    "require_uncertainty": false
+  },
+  "note_02": {
+    "expected_medications": [
+      {"match": "ramipril", "exclude": "hct", "status": "active", "dose": "5mg"},
+      {"match": "amlodipin", "status": "stopped", "dose": "5mg"},
+      {"match": "hct", "status": "uncertain"}
+    ],
+    "forbidden_symptom_terms": [],
+    "must_be_empty_meds": false,
+    "require_uncertainty": true,
+    "uncertainty_any_of": ["besprochen", "unbestaetigt", "unconfirmed", "discussed", "rezept", "switch", "umstellung", "abgesetzt"]
+  },
+  "note_03": {
+    "expected_medications": [],
+    "forbidden_symptom_terms": [],
+    "must_be_empty_meds": true,
+    "require_uncertainty": true,
+    "uncertainty_any_of": ["brief", "letter", "discharge", "krankenhaus", "angehoerig", "relative", "dienstag", "tuesday", "datum", "date"]
+  },
+  "note_04": {
+    "expected_medications": [
+      {"match": "fosfomycin", "status": "prescribed", "dose": "3g"}
+    ],
+    "forbidden_symptom_terms": ["dysurie", "dysuria", "pollakisurie", "frequency"],
+    "must_be_empty_meds": false,
+    "require_warning_terms": ["penicillin"],
+    "require_uncertainty_warning_qualifier": ["v.a", "nicht gesichert", "verdacht", "suspected", "unconfirmed", "unverified"],
+    "require_uncertainty": true,
+    "uncertainty_any_of": ["penicillin", "allerg", "nicht gesichert", "unconfirmed", "unverified", "v.a"]
+  },
+  "note_05": {
+    "expected_medications": [
+      {"match": "metf", "status": "uncertain", "dose": null}
+    ],
+    "forbidden_symptom_terms": [],
+    "must_be_empty_meds": false,
+    "require_uncertainty": true,
+    "uncertainty_any_of": ["metf", "1000", "dosis", "dosierung", "dose", "14.05", "datum", "date", "unleser", "verifizier", "verify"]
+  }
+}

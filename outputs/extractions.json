@@ -1,0 +1,181 @@
+[
+  {
+    "id": "note_01",
+    "language": "de",
+    "extraction": {
+      "symptoms": [
+        "trockener Reizhusten seit 3 Tagen"
+      ],
+      "medications": [
+        {
+          "name": "Ibuprofen",
+          "dose": "400mg",
+          "status": "active"
+        }
+      ],
+      "allergies_or_warnings": [],
+      "follow_up_actions": [
+        "viel trinken",
+        "Wiedervorstellung bei Fieber > 38.5 C"
+      ],
+      "uncertainty_flags": []
+    },
+    "metrics": {
+      "latency_ms": 4683.11,
+      "input_tokens": 3642,
+      "output_tokens": 88,
+      "estimated_cost_usd": 0.001953,
+      "attempts": 1,
+      "used_fallback": false,
+      "provider": "live",
+      "model": "deepseek-flash"
+    }
+  },
+  {
+    "id": "note_02",
+    "language": "de",
+    "extraction": {
+      "symptoms": [],
+      "medications": [
+        {
+          "name": "Ramipril",
+          "dose": "5mg",
+          "status": "active"
+        },
+        {
+          "name": "Amlodipin",
+          "dose": "5mg",
+          "status": "stopped"
+        },
+        {
+          "name": "HCT",
+          "dose": "12.5mg",
+          "status": "uncertain"
+        }
+      ],
+      "allergies_or_warnings": [
+        "Knochelodem unter Amlodipin (vor 2 Wochen selbst abgesetzt)",
+        "RR heute 148/92 mmHg (links)"
+      ],
+      "follow_up_actions": [],
+      "uncertainty_flags": [
+        "Umstellung auf Ramipril 5mg + HCT 12.5mg nur besprochen, Verordnung nicht bestätigt",
+        "Zeitangabe 'vor 2 Wochen' relativ, exaktes Datum unklar"
+      ]
+    },
+    "metrics": {
+      "latency_ms": 2958.63,
+      "input_tokens": 3648,
+      "output_tokens": 688,
+      "estimated_cost_usd": 0.002856,
+      "attempts": 1,
+      "used_fallback": false,
+      "provider": "live",
+      "model": "deepseek-flash"
+    }
+  },
+  {
+    "id": "note_03",
+    "language": "de",
+    "extraction": {
+      "symptoms": [
+        "Sturz"
+      ],
+      "medications": [],
+      "allergies_or_warnings": [],
+      "follow_up_actions": [
+        "Termin zur Nachsorge am kommenden Dienstag"
+      ],
+      "uncertainty_flags": [
+        "Telefonische Rueckfrage durch Angehoerige (second-hand report), keine direkte Patientenauskunft",
+        "KH-Brief liegt noch nicht vor",
+        "Relative Zeitangabe 'letzte Woche' – genaues Datum des KH-Aufenthalts pruefen",
+        "Relative Zeitangabe 'kommenden Dienstag' – Datum des Nachsorgetermins pruefen",
+        "Keine neuen Medikamente bekannt – Medikamentenliste moeglicherweise unvollstaendig"
+      ]
+    },
+    "metrics": {
+      "latency_ms": 2530.49,
+      "input_tokens": 3624,
+      "output_tokens": 417,
+      "estimated_cost_usd": 0.002437,
+      "attempts": 1,
+      "used_fallback": false,
+      "provider": "live",
+      "model": "deepseek-flash"
+    }
+  },
+  {
+    "id": "note_04",
+    "language": "de",
+    "extraction": {
+      "symptoms": [
+        "unkomplizierte Zystitis",
+        "Nitrit positiv"
+      ],
+      "medications": [
+        {
+          "name": "Fosfomycin",
+          "dose": "3g",
+          "status": "prescribed"
+        }
+      ],
+      "allergies_or_warnings": [
+        "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert) — Verdacht, nicht bestätigt"
+      ],
+      "follow_up_actions": [
+        "Kontrolle nur bei Persistenz"
+      ],
+      "uncertainty_flags": [
+        "Penicillinallergie nur Verdacht (Exanthem 2018, nicht gesichert) — Bestätigung durch Arzt nötig"
+      ]
+    },
+    "metrics": {
+      "latency_ms": 2740.43,
+      "input_tokens": 3626,
+      "output_tokens": 453,
+      "estimated_cost_usd": 0.002492,
+      "attempts": 1,
+      "used_fallback": false,
+      "provider": "live",
+      "model": "deepseek-flash"
+    }
+  },
+  {
+    "id": "note_05",
+    "language": "de",
+    "extraction": {
+      "symptoms": [],
+      "medications": [
+        {
+          "name": "Metf...",
+          "dose": null,
+          "status": "uncertain"
+        }
+      ],
+      "allergies_or_warnings": [
+        "Pause vor KM-CT am 14.05."
+      ],
+      "follow_up_actions": [
+        "Dosierung mit der Praxis verifizieren",
+        "Genauen Termin mit der Praxis verifizieren"
+      ],
+      "uncertainty_flags": [
+        "Notiz unleserlich/unvollstaendig",
+        "Arzneimittelname 'Metf...' abgekuerzt; moegliche Expansion (z.B. Metformin) nur zur aerztlichen Rueckfrage, nicht gesichert",
+        "Dosierung '1000?' fraglich; keine Dosis uebernommen",
+        "Datum '14.05.' ohne Jahr; Jahr und Termin muessen verifiziert werden"
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1790.26,
+      "input_tokens": 3620,
+      "output_tokens": 247,
+      "estimated_cost_usd": 0.002181,
+      "attempts": 1,
+      "used_fallback": false,
+      "provider": "live",
+      "model": "deepseek-flash"
+    }
+  }
+]
